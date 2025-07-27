@@ -1,13 +1,28 @@
 <template>
   <div class="demo-page">
     <text class="title">{{ text }}</text>
+    <text class="status">{{ status }}</text>
   </div>
 </template>
 
 <script>
+import fetch from '@system.fetch';
+
 export default {
   private: {
-    text: "欢迎打开详情页"
+    text: "机器人状态",
+    status: "未知"
+  },
+  onReady() {
+    fetch.fetch({
+        url: `https://bot.hehome.xyz/health`
+      }).then(res => {
+        const result = res.data;
+        console.log('返回的数据:', JSON.stringify(result.data, null, 2));
+        this.status = result.data.status
+      }).catch(error => {
+        console.log(`数据请求失败:`, error);
+      })
   }
 }
 </script>
