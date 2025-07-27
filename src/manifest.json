@@ -1,9 +1,9 @@
 {
-  "package": "xyz.hehome.bot.watch",
-  "name": "vela-coolqbot",
-  "versionName": "1.0.0",
+  "package": "xyz.hehome.bot",
+  "name": "CoolQBot",
+  "versionName": "0.0.1",
   "versionCode": 1,
-  "minPlatformVersion": 1000,
+  "minAPILevel": 2,
   "icon": "/common/logo.png",
   "deviceTypeList": [
     "watch"
@@ -14,7 +14,7 @@
   ],
   "config": {
     "logLevel": "log",
-    "designWidth": 480
+    "designWidth": "device-width"
   },
   "router": {
     "entry": "pages/index",
