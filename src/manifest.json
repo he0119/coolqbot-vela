@@ -1,7 +1,7 @@
 {
   "package": "xyz.hehome.bot",
   "name": "CoolQBot",
-  "versionName": "0.0.1",
+  "versionName": "0.1.0",
   "versionCode": 1,
   "minAPILevel": 2,
   "icon": "/common/logo.png",
