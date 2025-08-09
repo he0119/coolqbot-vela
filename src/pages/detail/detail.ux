@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import fetch from '@system.fetch';
+import fetch from "@system.fetch"
 
 export default {
   private: {
@@ -14,15 +14,24 @@ export default {
     status: "未知"
   },
   onReady() {
-    fetch.fetch({
-        url: `https://bot.hehome.xyz/health`
-      }).then(res => {
-        const result = res.data;
-        console.log('返回的数据:', JSON.stringify(result.data, null, 2));
-        this.status = result.data.status
-      }).catch(error => {
-        console.log(`数据请求失败:`, error);
-      })
+    try {
+      fetch
+        .fetch({
+          url: `https://bot.hehome.xyz/health`
+        })
+        .then((res) => {
+          const result = res.data
+          console.log("返回的数据:", JSON.stringify(result.data, null, 2))
+          this.status = result.data.status
+        })
+        .catch((error) => {
+          this.status = "请求失败"
+          console.log(`数据请求失败:`, error)
+        })
+    } catch (error) {
+      this.status = `请求异常\n${error.message}`
+      console.error("异常:", error)
+    }
   }
 }
 </script>
